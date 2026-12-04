@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>SHITSAN — stay shit-free in San Francisco</title>
+<title>SHITFAN — stay shit-free in San Francisco</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
 
   <div id="title" class="overlay">
     <div class="tag">A city with $8 coffee, $4,000 studios, new billionaires every week&hellip; and shit on the sidewalk.</div>
-    <h1>SHITSAN</h1>
+    <h1>SHITFAN</h1>
     <div class="sub">Run the streets of San Francisco.<br>Don't step in it.</div>
     <button id="playBtn" class="btn">&#9654; START RUNNING</button>
     <div class="help">SPACE / TAP = jump &middot; HOLD = higher &middot; AGAIN IN THE AIR = double jump<br>
@@ -70,7 +70,7 @@
 <script>
 'use strict';
 // ============================================================
-//  SHITSAN — an endless runner / protest piece about San Francisco
+//  SHITFAN — an endless runner / protest piece about San Francisco
 // ============================================================
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const W = 480, H = 270, SC = 3;
@@ -208,7 +208,7 @@ const sfx = {
 
 // ---------- state ----------
 let state = 'title', G, P;
-let best = +(localStorage.getItem('shitsan_best') || 0);
+let best = +(localStorage.getItem('shitfan_best') || localStorage.getItem('shitsan_best') || 0);
 let held = false;
 
 function newGame() {
@@ -261,9 +261,9 @@ muteBtn.addEventListener('pointerdown', e => { e.stopPropagation(); });
 muteBtn.addEventListener('click', e => { e.stopPropagation(); toggleMute(); });
 document.getElementById('shareBtn').addEventListener('click', async () => {
   const btn = document.getElementById('shareBtn');
-  const text = `I stayed ${G.miles.toFixed(2)} miles shit-free in SHITSAN. My rent went up $${fmt(rentNow() - 3400)} while I ran. Everyone deserves to live in San Francisco.`;
+  const text = `I stayed ${G.miles.toFixed(2)} miles shit-free in SHITFAN. My rent went up $${fmt(rentNow() - 3400)} while I ran. Everyone deserves to live in San Francisco.`;
   try {
-    if (navigator.share) await navigator.share({ title: 'SHITSAN', text, url: location.href });
+    if (navigator.share) await navigator.share({ title: 'SHITFAN', text, url: location.href });
     else { await navigator.clipboard.writeText(text + ' ' + location.href); btn.textContent = 'COPIED!'; setTimeout(() => btn.textContent = 'SHARE', 1500); }
   } catch (e) { }
 });
@@ -285,7 +285,7 @@ function addShit(d, label) {
 function die() {
   state = 'dying'; G.dying = 0; sfx.die();
   burst(P.x, P.y - 12, 40, ['#6b3e1f', '#4a2a12', '#8a5a2e', '#b07a45'], 4, 5);
-  if (G.miles > best) { best = G.miles; localStorage.setItem('shitsan_best', best.toFixed(2)); G.newBest = true; }
+  if (G.miles > best) { best = G.miles; localStorage.setItem('shitfan_best', best.toFixed(2)); G.newBest = true; }
 }
 function showOver() {
   state = 'over'; G.overT = 0;
